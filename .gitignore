@@ -2,7 +2,86 @@
 # a Gemfile as specified at https://github.com/github/pages-gem#conventional
 
 # Basic Jekyll gitignores (synchronize to Jekyll.gitignore)
-_site/
+_site/<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<title>Zábavný kvíz</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #fdf6e3; text-align: center; padding: 50px; }
+  h1 { color: #2c3e50; }
+  .quiz-container { background: #fff; padding: 25px; border-radius: 12px; display: inline-block; text-align: left; width: 500px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+  .question { margin-bottom: 15px; font-weight: bold; font-size: 18px; }
+  .answers button { display: block; margin: 8px 0; padding: 10px; width: 100%; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; background: #ecf0f1; }
+  .answers button:hover { background: #bdc3c7; }
+  .result { margin-top: 20px; font-size: 22px; font-weight: bold; color: #2980b9; }
+</style>
+</head>
+<body>
+<h1>Zábavný kvíz</h1>
+<div class="quiz-container" id="quiz"></div>
+<div class="result" id="result"></div>
+
+<script>
+const quizData = [
+  { question: "Hlavné mesto Slovenska?", answers: ["Bratislava", "Košice", "Žilina", "Nitra"], correct: 0 },
+  { question: "Koľko rokov má prestupný rok?", answers: ["365", "366", "364", "367"], correct: 1 },
+  { question: "Najväčší oceán sveta?", answers: ["Atlantský", "Indický", "Tichý", "Severný ľadový"], correct: 2 },
+  { question: "Aká planéta je najbližšie k Slnku?", answers: ["Venuša", "Merkúr", "Mars", "Jupiter"], correct: 1 },
+  { question: "Koľko písmen má slovenská abeceda?", answers: ["40", "46", "42", "36"], correct: 2 },
+  { question: "Ktorý prvok má chemickú značku Fe?", answers: ["Fosfor", "Fluór", "Železo", "Fermium"], correct: 2 },
+  { question: "Najvyšší vrch Slovenska?", answers: ["Kriváň", "Gerlachovský štít", "Lomnický štít", "Ďumbier"], correct: 1 },
+  { question: "Autor Prokletých básní?", answers: ["Ján Smrek", "Pavol Országh Hviezdoslav", "Milan Rúfus", "Samo Chalupka"], correct: 1 },
+  { question: "Koľko krajín tvorí Európsku úniu (2026)?", answers: ["27", "28", "26", "25"], correct: 0 },
+  { question: "Ktorý jazyk patrí medzi románske jazyky?", answers: ["Nemčina", "Španielčina", "Maďarčina", "Slovenčina"], correct: 1 }
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+function showQuestion() {
+  const quiz = document.getElementById("quiz");
+  quiz.innerHTML = "";
+  if(currentQuestion < quizData.length){
+    const q = quizData[currentQuestion];
+    const questionElem = document.createElement("div");
+    questionElem.className = "question";
+    questionElem.innerText = q.question;
+    quiz.appendChild(questionElem);
+
+    const answersElem = document.createElement("div");
+    answersElem.className = "answers";
+
+    q.answers.forEach((ans, index) => {
+      const btn = document.createElement("button");
+      btn.innerText = ans;
+      btn.onclick = () => checkAnswer(index);
+      answersElem.appendChild(btn);
+    });
+
+    quiz.appendChild(answersElem);
+  } else {
+    showResult();
+  }
+}
+
+function checkAnswer(selected){
+  if(selected === quizData[currentQuestion].correct){
+    score++;
+  }
+  currentQuestion++;
+  showQuestion();
+}
+
+function showResult(){
+  document.getElementById("quiz").style.display = "none";
+  document.getElementById("result").innerText = `Získali ste ${score} z ${quizData.length} bodov!`;
+}
+
+showQuestion();
+</script>
+</body>
+</html>
 .sass-cache/
 .jekyll-cache/
 .jekyll-metadata
